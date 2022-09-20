@@ -16,6 +16,7 @@ The [**SPARKmini**](https://www.revrobotics.com/rev-31-1230/) needs **two inputs
 
 _Reminder: only 8 DC motors are allowed on an FTC robot.  So, don't add 6 SPARKmini units..._
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
 
 ## Power Input
 
@@ -28,6 +29,8 @@ You're already familiar with the simple in-and-out power junction at the top lef
 Simply connect the SPARKmini **power input** to this yellow-orange port on the REV Hub.
 
 See far below for other power connection options.
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
 
 ## Control Input
 
@@ -43,6 +46,8 @@ If using a servo extension cable, perhaps with different wire colors, make sure 
 
 Does it matter **which port**?  See far below for further discussion.
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
+
 ## Motor Output
 
 Connect the SPARKmini's **output power cable** directly to the DC motor.  Change or adapt the white JST-VH connector with PowerPole if needed.
@@ -50,6 +55,8 @@ Connect the SPARKmini's **output power cable** directly to the DC motor.  Change
 That's it!  Your SPARKmini is ready to configure and program.
 
 Note: the SPARKmini's small **C-B switch** will be discussed below, in the section called “Zero-Power Behavior”.
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
 
 ## Configure the Motor
 
@@ -67,6 +74,8 @@ Choose `REV SPARKmini Controller` and name the DC motor.
 
 Save and activate that configuration.  Done!
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
+
 ## Programming with SPARKmini
 
 In the **FTC Blocks** command palette or menu, open `Actuators`, and `CR Servo`.  Here you will find the Blocks available to control your SPARKmini DC motor.
@@ -78,6 +87,8 @@ These 5 commands allows **basic control** of the DC motor, without encoder posit
 Likewise in **Java**, use all commands for CR Servo; do not use the `DcMotor` class.  Here’s a simple example for a SPARKmini DC motor named “Spool”:
 
 <p align="center">[[/images/110_Java_CRServo.png|Java code]]
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
 
 ## Power Distribution
 
@@ -101,6 +112,8 @@ Other devices and arrangements are possible, but the robot must meet all FTC wir
 
 You may change or adapt the SPARKmini's yellow-orange XT-30 connector to PowerPole, if needed.
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
+
 ## Servo Port Management
 
 Some teams should choose the SPARKmini port carefully.
@@ -115,6 +128,8 @@ How easy is it to **overload** the ports with high-performance servos?
 <br><i><b>images not to scale</b></i><p>
 
 So, connect the SPARKmini to a lightly loaded port pair if possible.  In general, it's wise to consider the peak power demand (and timing) for all devices, ports and the overall robot.  Limits and problems may appear, far below the robot battery's 20A fuse protection!
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
 
 ## Motor Encoders and Feedback
 
@@ -149,6 +164,8 @@ _Tip: REV Hubs accept **two sensors** at each Analog and Digital sensor port._
 
 Use programming logic to determine what the DC motor should do, when these sensors report certain values.
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
+
 ## Zero-Power Behavior
 
 The FTC SDK provides two choices for DC motor behavior when its Power is set to zero: FLOAT and BRAKE.  Under **FLOAT**, the motor will come to rest from natural effects of friction.  Under **BRAKE**, the motor will resist rotating, thus stopping sooner.
@@ -161,11 +178,15 @@ The letter "C" is for **Coast**, same as FLOAT.  The letter "B" is for **Brake**
 
 Carefully slide each unit's switch to your preferred mode for its DC motor.  Add a comment in your programming code, telling the reader which setting is selected for each motor.  It might be difficult to find out later!
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
+
 ## Summary
 
 This tutorial showed how to run **more than 4** DC motors on a single REV Control Hub or REV Expansion Hub.   This may help teams who temporarily have only one REV Hub available, during FTC’s [**“Share the Spare!”**](http://firsttechchallenge.blogspot.com/2022/06/share-spare-control-and-expansion-hub.html) environment in 2022.
 
 Much of this information, and more, is presented in REV Robotics’ comprehensive [**documentation site**](https://docs.revrobotics.com/duo-control/adding-more-motors/sparkmini-motor-controller).  Recommended reading!
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
 
 ===========
 
