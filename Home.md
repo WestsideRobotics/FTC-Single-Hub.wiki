@@ -21,7 +21,7 @@ _Reminder: only 8 DC motors are allowed on an FTC robot.  So, don't add 6 SPARKm
 
 The 12V input originates at the robot battery, passing through the robot's power switch and one or more power junctions.  Such junctions simply split off, or share, the 12V power with other devices (including the REV Hub itself).
 
-You are already familiar with the simple in-and-out power junction at the top left corner of the REV Hub.
+You're already familiar with the simple in-and-out power junction at the top left corner of the REV Hub.
 
 <p align="center">[[/images/030_Hub_power_connector_circled.png|Hub power corner]]
 
@@ -37,9 +37,9 @@ Plug the SPARKmini **servo connector** into the selected port, with the correct 
 
 <p align="center">[[/images/040_Hub_servo_legend_circled.png|Hub servo legend]]
 
-The 3 wire colors may not exactly match the legend; just place the black wire to the left.
+The simple rule is to place the black or darkest servo wire **to the left**.
 
-If using a servo extension cable, make sure the wire colors match.  Secure those connections.
+If using a servo extension cable, perhaps with different wire colors, make sure the black or brown "ground" wires line up.  Secure those connections.
 
 Does it matter **which port**?  See far below for further discussion.
 
@@ -99,7 +99,7 @@ You may find it convenient to add another 12V power junction:
 
 Other devices and arrangements are possible, but the robot must meet all FTC wiring and safety rules.  Careful wire management pays for itself.
 
-You may change or adapt the yellow-orange XT-30 connector to PowerPole, if needed.
+You may change or adapt the SPARKmini's yellow-orange XT-30 connector to PowerPole, if needed.
 
 ## Servo Port Management
 
