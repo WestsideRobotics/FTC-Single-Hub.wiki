@@ -60,7 +60,7 @@ Note: the SPARKmini's small **C-B switch** will be discussed below, in the secti
 
 ## Configure the Motor
 
-Before you dive into programming, the robot's configuration must reflect the presence of a DC motor connected via SPARKmini.
+Before you dive into programming, the robot's **configuration** must reflect the presence of a DC motor connected via SPARKmini.
 
 Open the FTC Driver Station app, on a Driver Station (DS) device that's connected/paired (via Wi-Fi) with a Robot Controller -- either the REV Control Hub or an Android RC phone plugged into the REV Expansion Hub.
 
@@ -92,7 +92,7 @@ Likewise in **Java**, use all commands for CR Servo; do not use the `DcMotor` cl
 
 ## Power Distribution
 
-You may find it convenient to add another 12V power junction:
+Each SPARKmini needs its own 12V input.  You may find it convenient to add another 12V power junction:
 
 <p align="center">[[/images/200_Distro-first-group.png|Distro first group]]
 <br><i><b>images not to scale</b></i><p>
@@ -108,7 +108,7 @@ You may find it convenient to add another 12V power junction:
 - middle image, **PowerPole** from [PowerWerx](https://powerwerx.com/4-position-powerpole-distribution-block) or [Amazon](https://www.amazon.com/Position-Distribution-Powerpole-Connectors-PD-4/dp/B071LHY6MV)
 - right image, **PowerPole** from [PowerWerx](https://powerwerx.com/8-position-powerpole-distribution-block) or [Amazon](https://www.amazon.com/Powerwerx-Distribution-Positions-Powerpole-Connectors/dp/B088LJXCJV)
 
-Other devices and arrangements are possible, but the robot must meet all FTC wiring and safety rules.  Careful wire management pays for itself.
+Other devices and arrangements are possible, but the robot must meet all FTC wiring and safety rules.  Careful **wire management** pays for itself.
 
 You may change or adapt the SPARKmini's yellow-orange XT-30 connector to PowerPole, if needed.
 
@@ -127,38 +127,44 @@ How easy is it to **overload** the ports with high-performance servos?
 <p align="center">[[/images/250 servo stall specs.png|Servo stall specs]]
 <br><i><b>images not to scale</b></i><p>
 
-So, connect the SPARKmini to a lightly loaded port pair if possible.  In general, it's wise to consider the peak power demand (and timing) for all devices, ports and the overall robot.  Limits and problems may appear, far below the robot battery's 20A fuse protection!
+So, connect the SPARKmini to a lightly loaded port pair if possible.  In general, it's wise to consider the **peak power demand** (and timing) for all devices, ports and the overall robot.  Limits and problems may appear, far below the robot battery's 20A fuse protection!
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
 
-## Motor Encoders and Feedback
+## Motor Encoders
 
-REV Hubs have 4 **motor encoder** ports, alongside the power ports at the REV Hub's left edge.  The REV Hub's sensor ports (right edge) cannot directly read DC motor encoder data.
+REV Hubs have 4 **motor encoder** ports, alongside the power ports at the REV Hub's left edge.  The REV Hub's sensor ports (right edge) **cannot directly read** DC motor encoder data.
 
 A technical solution has been developed by [**Digital Chicken Labs**](https://www.tindie.com/stores/digitalchickenlabs/), a collaboration of [@Windwoes](https://github.com/Windwoes) and [@gearsincorg](https://github.com/gearsincorg/).  @Windwoes is the developer of [EasyOpenCV](https://github.com/OpenFTC/EasyOpenCV) and other valuable programming tools.
 
 <p align="center">[[/images/300_OctoQuad_orig.png|OctoQuad]]
 
-Here’s the [public announcement](https://www.reddit.com/r/FTC/comments/x3oerb/introducing_the_octoquad_8ch_quadrature_encoder/):
+From the [public announcement](https://www.reddit.com/r/FTC/comments/x3oerb/introducing_the_octoquad_8ch_quadrature_encoder/):
 
->  Introducing: The **OctoQuad** - a low-cost 8 channel quadrature encoder & pulse width decode module, which is fully compatible with the FTC control system, and directly compatible with any encoder that works with the Control Hub / Expansion Hub.
+>  Introducing: The **OctoQuad** - a low-cost 8 channel encoder sensor, which is fully compatible with the FTC control system, and directly compatible with any encoder that works with the Control Hub / Expansion Hub.
 
-The [**OctoQuad**](https://www.tindie.com/products/digitalchickenlabs/octoquad-8-channel-encoder-sensor/) is new, just in time for 2022's challenges, **not yet ruled legal or illegal** for FTC competition.  Meanwhile, you may find this device useful for development projects and debugging.  Documentation is [**here**](https://github.com/DigitalChickenLabs/OctoQuadFtcDriver).
+The OctoQuad accepts input from **DC motor encoders**, using the same cables/connectors as the REV Hubs.  The encoder values are provided to your Java code through the REV Hub's **I2C sensor port**.
 
-The OctoQuad accepts input from a DC motor encoder, using the same cable/connector as the REV Hubs.
-
-As an alternate, it also accepts input from a **REV Through-Bore Encoder**, usually available [**here**](https://www.revrobotics.com/rev-11-1271/) and [**here**](https://www.andymark.com/products/through-bore-encoder).
+As an alternate, the OctoQuad also accepts input from a **REV Through-Bore Encoder**, usually available [**here**](https://www.revrobotics.com/rev-11-1271/) and [**here**](https://www.andymark.com/products/through-bore-encoder).
 
 <p align="center">[[/images/310_REV-through-bore-encoder+inserts.png|REV encoder]]
 
-For now, use the SPARKmini for DC motors that **don't need encoders**.  Reserve the standard REV Hub ports for each DC motor that does need an encoder and its associated features (RunModes and `isBusy` status).
+The [**OctoQuad**](https://www.tindie.com/products/digitalchickenlabs/octoquad-8-channel-encoder-sensor/) is new, just in time for 2022's challenges, **not yet ruled legal or illegal** for FTC competition.  Meanwhile, you may find this device useful for development projects and debugging.  Documentation is [**here**](https://github.com/DigitalChickenLabs/OctoQuadFtcDriver).
 
-But **feedback** is still available for SPARKmini DC motors.  You can use other sensors to detect motor axle or mechanism position.  For example, the [**REV Potentiometer**](https://www.revrobotics.com/rev-31-1155/) reports shaft rotation.
+For now, use the SPARKmini for DC motors that **don't need encoders**.  Reserve the standard REV Hub ports for each DC motor that **does need** an encoder and its associated features (RunModes and `isBusy` status).
 
-A limit switch or touch sensor can detect end-of-travel or a key intermediate position:
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
+
+## Other Sensors
+
+Besides encoder data, **feedback** is still available for SPARKmini DC motors.  You can use other sensors for motor axle or mechanism position.
+
+For example, a limit switch or touch sensor can detect **end-of-travel** or a **key intermediate position**:
 - [**Mechanical limit switch**](https://www.andymark.com/products/push-switch)
 - [**Magnetic limit switch**](https://www.revrobotics.com/rev-31-1462/)
 - [**Touch sensor**](https://www.revrobotics.com/rev-31-1425/)
+
+Also, the [**REV Potentiometer**](https://www.revrobotics.com/rev-31-1155/) reports **shaft rotation** within a 270-degree range of motion.  This could be used in a mechanism with hard stops and/or limit switches to keep rotation well within the pot's range.
 
 _Tip: REV Hubs accept **two sensors** at each Analog and Digital sensor port._
 
