@@ -149,9 +149,9 @@ As an alternate, the OctoQuad also accepts input from a **REV Through-Bore Encod
 
 <p align="center">[[/images/310_REV-through-bore-encoder+inserts.png|REV encoder]]
 
-The [**OctoQuad**](https://www.tindie.com/products/digitalchickenlabs/octoquad-8-channel-encoder-sensor/) is new, just in time for 2022's challenges, **not yet ruled legal or illegal** for FTC competition.  Meanwhile, you may find this device useful for development projects and debugging.  Documentation is [**here**](https://github.com/DigitalChickenLabs/OctoQuadFtcDriver).
+The [**OctoQuad**](https://www.tindie.com/products/digitalchickenlabs/octoquad-8-channel-encoder-sensor/) was released Sept. 1, 2022, and cannot be used in FTC competition.  You may find this device useful for development projects and debugging.  Documentation is [**here**](https://github.com/DigitalChickenLabs/OctoQuadFtcDriver).
 
-For now, use the SPARKmini for DC motors that **don't need encoders**.  Reserve the standard REV Hub ports for each DC motor that **does need** an encoder and its associated features (RunModes and `isBusy` status).
+Use the SPARKmini for DC motors that **don't need encoders**.  Reserve the standard REV Hub ports for each DC motor that **does need** an encoder and its associated features (RunModes and `isBusy` status).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
 
