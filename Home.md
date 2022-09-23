@@ -131,6 +131,26 @@ So, connect the SPARKmini to a lightly loaded port pair if possible.  In general
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
 
+## Servo Power Offload
+
+On the subject of high-power servos, this product can help:
+
+<p align="center">[[/images/270_REV_SPM.png|Servo Power Module]]
+
+The [**REV Servo Power Module (SPM)**](https://www.revrobotics.com/rev-11-1144/) doesn't directly interact with **extra DC motors** on a REV Hub, but it does **offload electrical load** from REV Hub servo ports.  This in turn can allow SPARKmini DC motors to operate **unaffected** by overloaded/high-power servos, as described above.
+
+The SPM needs **two inputs**: 12V DC power and a control signal (from a servo port).  A **single output** sends the **controlled power** to the servo.  REV Robotics calls this a **power injector** arrangement, similar to the SPARKmini.
+
+<p align="center">[[/images/280_REV_SPM_diagram.png|SPM diagram]]
+
+SPM documentation is [**here**](https://www.revrobotics.com/content/docs/REV-11-1144-QS.pdf).
+
+If the robot electrical load is very high, the SPM may not eliminate temporary power reductions ('brownouts') or control system shutdown.  Again, consider and test the **peak power demands** (and their in-match **timing**) for all devices, ports and the overall robot.   Limits and problems may appear, far below the SPM's 15A rating, or the robot battery's 20A fuse protection.
+
+Such issues have become more common in recent competitions, as FTC teams reach for extreme performance from new high-power devices.  Before immediately blaming a "disconnect", check the **power consumption**.
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Single-Hub/wiki#ftc-single-hub]]</i><p>
+
 ## Motor Encoders
 
 REV Hubs have 4 **motor encoder** ports, alongside the power ports at the REV Hub's left edge.  The REV Hub's sensor ports (right edge) **cannot directly read** DC motor encoder data.
